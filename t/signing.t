@@ -443,7 +443,8 @@ like(
         $cron_task->( 100, $cron_payload, 'jdoe' ),
         runs => { 5 => { time => time - 600, job_id => 99 } }
     ),
-    qr/last ran here 600 seconds ago/,
+    # 60\d as the clock may tick between the test and the check reading time
+    qr/last ran here 60\d seconds ago/,
     'min_interval kept'
 );
 ok(
@@ -683,7 +684,8 @@ like(
         ),
         runs => { 'upgrade-curl' => { time => time - 600, job_id => 299 } }
     ),
-    qr/last ran here 600 seconds ago/,
+    # 60\d as the clock may tick between the test and the check reading time
+    qr/last ran here 60\d seconds ago/,
     'min_interval kept when given'
 );
 like(
