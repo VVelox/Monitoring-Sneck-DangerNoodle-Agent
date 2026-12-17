@@ -1,6 +1,5 @@
 .perlcriticrc
 .perltidyrc
-bin/.exists
 Changes
 docs/commands.md
 docs/config-units.md
