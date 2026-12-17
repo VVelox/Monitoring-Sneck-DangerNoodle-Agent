@@ -21,7 +21,8 @@ write_file( "$root/etc/nginx/same.conf", "x\n" );
 write_file( "$root/etc/other/x",         "y\n" );
 symlink( "$root/real", "$root/etc/nginx/link" );
 
-my ( $uid, $gid ) = ( $EUID, ( split( ' ', $EGID ) )[0] );
+# the group comes from the dir on BSD, not the EGID, so take it from the file
+my ( $uid, $gid ) = ( $EUID, ( stat("$root/etc/nginx/nginx.conf") )[5] );
 
 my %report = ( skipped => [] );
 Monitoring::Sneck::DangerNoodle::Agent::Inventory::ManagedFiles::add( \%report,
